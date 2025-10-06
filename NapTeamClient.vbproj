@@ -1,0 +1,151 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Alapok -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableNativeInterop>true</EnableNativeInterop>
+
+    <!-- Belépési pont / ikon / manifest -->
+    <StartupObject>NapTeamClient.MainModule</StartupObject>
+    <MyType>WindowsFormsWithCustomSubMain</MyType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>napteam_icon.ico</ApplicationIcon>
+
+    <!-- x64 cél, nincs 32 bit -->
+    <Platforms>AnyCPU;x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+
+    <!-- Single-file + .NET runtime beépítve (önálló futás) -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+
+    <!-- Stabilitás: NE trimmelj (reflectionos libek miatt) -->
+    <PublishTrimmed>false</PublishTrimmed>
+
+    <!-- Verziók -->
+    <AssemblyVersion>1.0.4.0</AssemblyVersion>
+    <FileVersion>1.0.4.0</FileVersion>
+    <ProductVersion>1.0.4.0</ProductVersion>
+
+    <!-- Debug szimbólumok ne menjenek ki a publishba -->
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <!-- Konfigurációk mind x64-re -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Takarítás: vegyük ki a kézi/dupla másolásokat -->
+  <ItemGroup>
+    <None Remove="LibreHardwareMonitorLib.dll" />
+    <None Remove="bin\Debug\net8.0-windows\napteam_icon.ico" />
+    <None Remove="napteam_icon.ico" />
+    <None Remove="napteam_icon_gold.ico" />
+  </ItemGroup>
+
+  <!-- Erőforrások: mindent beágyazunk, hogy 1 exe legyen -->
+  <ItemGroup>
+    <EmbeddedResource Include="chat.png" />
+    <EmbeddedResource Include="diagnosztika.png" />
+    <EmbeddedResource Include="diagram.png" />
+    <Content Include="Ding.wav" />
+    <EmbeddedResource Include="facebook.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="friendly_robot.png" />
+    <EmbeddedResource Include="google.png" />
+    <EmbeddedResource Include="gradient_background.png" />
+    <EmbeddedResource Include="help_icon_32.png" />
+    <EmbeddedResource Include="help_icon_48.png" />
+    <EmbeddedResource Include="mail.png" />
+    <EmbeddedResource Include="napteam_extract.py" />
+    <EmbeddedResource Include="napteam_icon.ico" />
+    <EmbeddedResource Include="napteam_icon_gold.ico" />
+    <EmbeddedResource Include="network.jpg" />
+    <EmbeddedResource Include="nincs_kep.png" />
+    <EmbeddedResource Include="optmalize.png" />
+    <EmbeddedResource Include="robot_integet.gif" />
+    <EmbeddedResource Include="twitter.png" />
+  </ItemGroup>
+
+  <!-- Imports (VB) -->
+  <ItemGroup>
+    <Import Include="LibreHardwareMonitor.Interop" />
+    <Import Include="LibreHardwareMonitor.Software" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Management" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <!-- NuGet csomagok (ha OpenHardwareMonitorLib-et nem használod, kiveheted a méret miatt) -->
+  <ItemGroup>
+    <PackageReference Include="Guna.UI2.WinForms" Version="2.0.4.7" />
+    <PackageReference Include="HidSharp" Version="2.1.0" />
+    <PackageReference Include="iTextSharp" Version="5.5.13.4" />
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.5-pre441" />
+    <PackageReference Include="LibVLCSharp.WinForms" Version="3.9.4" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="SkiaSharp" Version="3.119.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0-preview.7.25380.108" />
+    <PackageReference Include="System.Management" Version="10.0.0-preview.7.25380.108" />
+    <PackageReference Include="System.Security.AccessControl" Version="6.0.1" />
+    <PackageReference Include="System.Windows.Forms.DataVisualization" Version="1.0.0-prerelease.20110.1" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.21" />
+    <PackageReference Include="WinFormsToggleSwitch" Version="1.1.0" />
+  </ItemGroup>
+
+  <!-- My Project generált fájlok -->
+  <ItemGroup>
+    <Compile Update="My Project\Application.Designer.vb">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Update="My Project\Resources.Designer.vb">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="My Project\Settings.Designer.vb">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Update="My Project\Settings.settings">
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <EmbeddedResource Update="My Project\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
